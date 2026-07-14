@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flowdesk - AI-Powered Remote Team Workspace</title>
+  <meta name="description" content="Flowdesk is an AI-powered task management and productivity platform offering intelligent automation for remote team collaboration.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS v3 Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            slate: {
+              950: '#030712', // Deep slate/near-black background
+            },
+            'electric-blue': {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              300: '#93c5fd',
+              400: '#60a5fa',
+              500: '#0066FF', // Custom Electric Blue primary
+              600: '#0052cc',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* CSS-only animations for gradient and light glow elements */
+    @keyframes float-slow {
+      0%, 100% {
+        transform: translateY(0px) scale(1);
+      }
+      50% {
+        transform: translateY(-15px) scale(1.03);
+      }
+    }
+
+    @keyframes float-medium {
+      0%, 100% {
+        transform: translateY(0px) scale(1) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-8px) scale(1.01) rotate(0.5deg);
+      }
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% {
+        opacity: 0.15;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.3;
+        transform: scale(1.08);
+      }
+    }
+
+    @keyframes drift-light {
+      0% {
+        transform: translate(0px, 0px) rotate(0deg);
+      }
+      50% {
+        transform: translate(80px, -50px) rotate(180deg);
+      }
+      100% {
+        transform: translate(0px, 0px) rotate(360deg);
+      }
+    }
+
+    .animate-float-slow {
+      animation: float-slow 8s ease-in-out infinite;
+    }
+
+    .animate-float-medium {
+      animation: float-medium 6s ease-in-out infinite;
+    }
+
+    .animate-pulse-glow {
+      animation: pulse-glow 6s ease-in-out infinite;
+    }
+
+    .animate-drift-light {
+      animation: drift-light 20s linear infinite;
+    }
+
+    /* Gradients */
+    .bg-grid-pattern {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+
+    /* Glassmorphism custom focus and glowing states */
+    .glass-card {
+      position: relative;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.08), transparent);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .glass-card:hover {
+      background: rgba(15, 23, 42, 0.6);
+      border-color: rgba(0, 102, 255, 0.35);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 20px 1px rgba(0, 102, 255, 0.08);
+      transform: translateY(-2px);
+    }
+
+    /* Subheading focus ring configuration */
+    .focus-ring-blue:focus-visible {
+      outline: 2px solid #0066FF;
+      outline-offset: 4px;
+    }
+
+    /* Keyboard navigation utilities */
+    kbd {
+      font-family: monospace;
+      font-size: 0.85em;
+    }
+
+    /* Accessibility prefers-reduced-motion overrides */
+    @media (prefers-reduced-motion: reduce) {
+      .animate-float-slow,
+      .animate-float-medium,
+      .animate-pulse-glow,
+      .animate-drift-light {
+        animation: none !important;
+        transform: none !important;
+      }
+      
+      .glass-card:hover {
+        transform: none !important;
+      }
+      
+      .transition-all {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans selection:bg-electric-blue/30 overflow-x-hidden">
+
+  <!-- Header Navigation -->
+  <header class="fixed top-0 left-0 w-full z-50 bg-slate-950/40 backdrop-blur-md border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center space-x-2.5 focus-ring-blue rounded-md py-1" aria-label="Flowdesk home">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-electric-blue-600 to-cyan-400 flex items-center justify-center shadow-lg shadow-electric-blue/20">
+          <svg class="w-4.5 h-4.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <span class="font-display font-bold text-xl tracking-tight text-white">Flowdesk</span>
+      </a>
+
+      <!-- Desktop Nav Menu -->
+      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-400">
+        <a href="#features" class="hover:text-white transition-colors duration-200 focus-ring-blue rounded">Features</a>
+        <a href="#" class="hover:text-white transition-colors duration-200 focus-ring-blue rounded">Pricing</a>
+        <a href="#" class="hover:text-white transition-colors duration-200 focus-ring-blue rounded">Changelog</a>
+        <a href="#" class="hover:text-white transition-colors duration-200 focus-ring-blue rounded">Docs</a>
+      </nav>
+
+      <!-- Nav CTA buttons -->
+      <div class="flex items-center space-x-4">
+        <a href="#" class="hidden sm:inline-block text-sm font-medium text-slate-400 hover:text-white transition-colors duration-200 focus-ring-blue rounded-md py-2 px-3">Sign in</a>
+        <a href="#" class="relative inline-flex items-center justify-center text-xs font-semibold px-4 py-2.5 rounded-lg bg-electric-blue text-white hover:bg-electric-blue-600 shadow-md shadow-electric-blue/15 hover:shadow-electric-blue/25 hover:scale-[1.02] focus-ring-blue transition-all duration-200">
+          Get Started
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Flowdesk Hero Section: Premium Dark Mode Landing -->
+  <section class="relative min-h-screen pt-32 pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden bg-slate-950 flex flex-col justify-center items-center" aria-label="Flowdesk Hero - Intelligent Automation for Remote Teams">
+    
+    <!-- Background grid overlay -->
+    <div class="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none" aria-hidden="true"></div>
+
+    <!-- Design Intent: Subtle animated gradient backdrop creates depth and draws attention -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+      <!-- Glow sphere 1 (Electric Blue) -->
+      <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-electric-blue/10 blur-[100px] animate-pulse-glow"></div>
+      <!-- Glow sphere 2 (Cyan/Teal accent) -->
+      <div class="absolute top-1/3 left-1/3 w-[400px] h-[400px] rounded-full bg-cyan-500/5 blur-[120px] animate-drift-light"></div>
+      <!-- Glow sphere 3 (Purple accent) -->
+      <div class="absolute top-1/2 left-2/3 w-[450px] h-[450px] rounded-full bg-indigo-500/5 blur-[130px] animate-drift-light" style="animation-delay: -5s;"></div>
+    </div>
+
+    <!-- Main Hero Content Container -->
+    <div class="relative max-w-7xl mx-auto w-full flex flex-col items-center text-center z-10">
+      
+      <!-- Design Intent: Announcement pill conveying fresh version updates -->
+      <div class="inline-flex items-center space-x-2 bg-slate-900/60 border border-white/5 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-300 hover:border-slate-800 transition-all duration-300 mb-8 cursor-pointer select-none" aria-label="New update announcement">
+        <span class="flex h-2 w-2 rounded-full bg-gradient-to-r from-electric-blue-500 to-cyan-400 animate-pulse"></span>
+        <span class="text-slate-400">Flowdesk 2.0: AI-powered team syncs</span>
+        <svg class="w-3 h-3 text-slate-500 group-hover:text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </div>
+
+      <!-- Design Intent: Headline with progressive gradient styling & custom spacing -->
+      <h1 class="font-display text-4xl sm:text-5xl md:text-6.5xl lg:text-7xl font-extrabold tracking-tight text-white max-w-4xl leading-[1.1] mb-6">
+        Where work flows.<br>
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-electric-blue-400 via-indigo-300 to-cyan-400">
+          AI does the rest.
+        </span>
+      </h1>
+
+      <!-- Design Intent: Descriptive secondary subheading to convey platform purpose -->
+      <p class="text-lg sm:text-xl text-slate-400 max-w-2xl font-light leading-relaxed mb-10 px-4">
+        Flowdesk connects your stack and automates async updates, task routing, and handoffs on autopilot. Give your remote engineering teams their focus back.
+      </p>
+
+      <!-- Design Intent: Action CTAs with high-visibility electric blue styling -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 w-full max-w-md px-4 mb-20">
+        <a href="#trial" class="w-full sm:w-auto relative group inline-flex items-center justify-center px-8 py-4 rounded-xl bg-electric-blue text-white font-semibold text-sm shadow-xl shadow-electric-blue/20 hover:shadow-electric-blue/30 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 focus-ring-blue" id="cta-primary">
+          Start Free Trial
+          <svg class="ml-2 w-4 h-4 transform group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </a>
+        <a href="#demo" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl bg-slate-900/50 hover:bg-slate-900/80 text-slate-300 hover:text-white font-semibold text-sm border border-white/5 hover:border-slate-800 transition-all duration-200 focus-ring-blue" id="cta-secondary">
+          Book a Demo
+        </a>
+      </div>
+
+      <!-- Design Intent: Muted social proof strip to build instant brand trust -->
+      <div class="w-full max-w-4xl px-6 mb-24 text-center">
+        <p class="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.25em] text-slate-500 mb-6">
+          Empowering builders at modern product companies
+        </p>
+        <div class="flex flex-wrap justify-center items-center gap-x-12 gap-y-6 opacity-45 grayscale hover:grayscale-0 hover:opacity-75 transition-all duration-500">
+          <!-- Logo 1: Supabase Mock -->
+          <div class="flex items-center space-x-1.5 text-white font-display font-semibold tracking-wider text-sm select-none">
+            <svg class="w-4 h-4 text-emerald-500" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M21.36 9.886l-8.61-4.8c-.464-.26-.983-.26-1.446 0L2.64 9.886c-.465.26-.78.784-.78 1.341v4.8c0 .556.315 1.08.78 1.34l8.665 4.8c.231.13.497.195.762.195s.531-.065.762-.195l8.61-4.8c.465-.26.78-.784.78-1.34v-4.8c0-.557-.315-1.081-.78-1.34z"/>
+            </svg>
+            <span>SUPABASE</span>
+          </div>
+          <!-- Logo 2: Vercel Mock -->
+          <div class="flex items-center space-x-1.5 text-white font-display font-semibold tracking-wider text-sm select-none">
+            <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2L2 22h20L12 2z"/>
+            </svg>
+            <span>VERCEL</span>
+          </div>
+          <!-- Logo 3: Stripe Mock -->
+          <div class="flex items-center space-x-1 text-white font-display font-bold tracking-tight text-lg select-none">
+            <span>stripe</span>
+          </div>
+          <!-- Logo 4: Linear Mock -->
+          <div class="flex items-center space-x-1.5 text-white font-display font-semibold tracking-wider text-sm select-none">
+            <svg class="w-4 h-4 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+            </svg>
+            <span>LINEAR</span>
+          </div>
+          <!-- Logo 5: Raycast Mock -->
+          <div class="flex items-center space-x-1.5 text-white font-display font-semibold tracking-wider text-sm select-none">
+            <svg class="w-4 h-4 text-orange-500" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 18a8 8 0 110-16 8 8 0 010 16z"/>
+            </svg>
+            <span>RAYCAST</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Design Intent: Asymmetric Bento grid showcases features with varied visual weight -->
+      <div id="features" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full px-4 text-left max-w-6xl">
+        
+        <!-- Bento Card 1: Context-Aware Workspace Search (Col Span 2) -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between overflow-hidden md:col-span-2 relative min-h-[350px]">
+          <div class="relative z-10 max-w-md mb-6">
+            <div class="flex items-center space-x-2 text-electric-blue-400 font-semibold text-xs tracking-wider uppercase mb-3">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              <span>Intelligent Search</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-white mb-2.5">Context-Aware AI Search</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Ask questions across code check-ins, tasks, Slack chats, and documentation. Get synthesized context in seconds, instead of hunting down threads.
+            </p>
+          </div>
+
+          <!-- Interactive Search Mockup Visual -->
+          <div class="w-full bg-slate-950/80 border border-white/5 rounded-2xl p-4.5 font-mono text-xs flex flex-col space-y-3 shadow-2xl relative">
+            <div class="flex items-center justify-between border-b border-white/5 pb-2.5">
+              <div class="flex items-center space-x-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-500/60"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/60"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-green-500/60"></span>
+              </div>
+              <span class="text-[10px] text-slate-500">flowdesk-assistant.sh</span>
+            </div>
+
+            <!-- Chat Dialog -->
+            <div class="flex flex-col space-y-3">
+              <!-- Prompt typing block -->
+              <div class="flex items-start space-x-2">
+                <span class="text-electric-blue-400 font-semibold select-none">&gt;</span>
+                <div class="flex items-center">
+                  <span id="search-input-text" class="text-slate-200 border-r-2 border-electric-blue pr-0.5 whitespace-pre"></span>
+                </div>
+              </div>
+              <!-- Response Block (initially invisible, reveals via JS) -->
+              <div id="search-output" class="opacity-0 transition-opacity duration-500 flex flex-col space-y-2 bg-slate-900/40 p-3 rounded-lg border border-white/5">
+                <div class="flex items-center space-x-1.5 text-electric-blue-400 font-semibold text-[10px]">
+                  <span class="w-1.5 h-1.5 rounded-full bg-electric-blue animate-pulse"></span>
+                  <span>AI Agent response</span>
+                </div>
+                <p class="text-slate-300 text-[11px] leading-relaxed">
+                  Alex is handling database migration (<a href="#" class="text-cyan-400 underline hover:text-cyan-300">PR #402</a>). Status is <span class="bg-indigo-950 text-indigo-300 px-1.5 py-0.5 rounded text-[10px] border border-indigo-800">Pending Review</span>. No blockers reported. Next handoff is to <strong class="text-white">Maya</strong>.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento Card 2: Async Standups (Col Span 1) -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between overflow-hidden relative min-h-[350px]">
+          <div class="relative z-10 mb-6">
+            <div class="flex items-center space-x-2 text-cyan-400 font-semibold text-xs tracking-wider uppercase mb-3">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>Async Collaboration</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-white mb-2.5">Auto-Standups</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Auto-compiles asynchronous updates directly from engineers' commits and tasks, eliminating daily status calls.
+            </p>
+          </div>
+
+          <!-- Standup Status UI Mockup -->
+          <div class="bg-slate-950/80 border border-white/5 rounded-2xl p-4 flex flex-col space-y-2.5 relative">
+            <!-- Standup Participant 1 -->
+            <div class="flex items-center justify-between p-2 rounded-xl bg-white/3 border border-white/5">
+              <div class="flex items-center space-x-2.5">
+                <div class="relative">
+                  <div class="w-7 h-7 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center text-[10px] font-bold text-white">
+                    JD
+                  </div>
+                  <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border border-slate-950"></span>
+                </div>
+                <div>
+                  <h4 class="text-xs font-semibold text-white">Josh D.</h4>
+                  <p class="text-[10px] text-slate-500">Standup complete</p>
+                </div>
+              </div>
+              <span class="text-[10px] text-emerald-400 bg-emerald-950/50 border border-emerald-900/50 px-1.5 py-0.5 rounded-full font-medium">9h saved</span>
+            </div>
+
+            <!-- Standup Participant 2 -->
+            <div class="flex items-center justify-between p-2 rounded-xl bg-white/3 border border-white/5 opacity-80">
+              <div class="flex items-center space-x-2.5">
+                <div class="relative">
+                  <div class="w-7 h-7 rounded-full bg-gradient-to-tr from-cyan-400 to-blue-600 flex items-center justify-center text-[10px] font-bold text-white">
+                    MK
+                  </div>
+                  <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-amber-500 border border-slate-950 animate-pulse"></span>
+                </div>
+                <div>
+                  <h4 class="text-xs font-semibold text-white">Maya K.</h4>
+                  <p class="text-[10px] text-slate-500">Drafting sync...</p>
+                </div>
+              </div>
+              <span class="text-[10px] text-slate-400 bg-slate-900 border border-slate-800 px-1.5 py-0.5 rounded-full font-medium">Pending</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento Card 3: Automated Handoffs (Col Span 1) -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between overflow-hidden relative min-h-[350px]">
+          <div class="relative z-10 mb-6">
+            <div class="flex items-center space-x-2 text-indigo-400 font-semibold text-xs tracking-wider uppercase mb-3">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+              </svg>
+              <span>Automations</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-white mb-2.5">Smart Handoffs</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Triggers notifications and re-routes dependent tickets when pull requests merge or code hits staging.
+            </p>
+          </div>
+
+          <!-- Flowchart Animation Visual -->
+          <div class="bg-slate-950/80 border border-white/5 rounded-2xl p-4 flex flex-col space-y-4 relative">
+            <div class="flex items-center justify-between text-[11px] border-b border-white/5 pb-2">
+              <span class="text-slate-400 font-semibold">Active automation</span>
+              <span class="text-electric-blue-400 font-medium">Running</span>
+            </div>
+            
+            <div class="flex items-center justify-between relative px-2">
+              <!-- Connector line -->
+              <div class="absolute top-1/2 left-8 right-8 h-0.5 bg-gradient-to-r from-electric-blue-500/20 via-electric-blue-500 to-cyan-500/20 -translate-y-1/2 z-0 animate-pulse"></div>
+
+              <!-- Node 1: GitHub -->
+              <div class="relative z-10 w-9 h-9 rounded-xl bg-slate-900 border border-white/10 flex items-center justify-center shadow-lg shadow-black/50">
+                <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.1.39-1.99 1.03-2.69-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0012 2z"/>
+                </svg>
+              </div>
+
+              <!-- Center Flowdesk Spark -->
+              <div class="relative z-10 w-9 h-9 rounded-xl bg-electric-blue border border-electric-blue-400 flex items-center justify-center shadow-lg shadow-electric-blue/30 scale-110">
+                <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+
+              <!-- Node 3: Slack -->
+              <div class="relative z-10 w-9 h-9 rounded-xl bg-slate-900 border border-white/10 flex items-center justify-center shadow-lg shadow-black/50">
+                <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523 2.528 2.528 0 0 1-2.522-2.523 2.528 2.528 0 0 1 2.522-2.52h2.52v2.52zm1.261 0a2.528 2.528 0 0 1 2.52-2.52h5.043a2.528 2.528 0 0 1 2.522 2.52v5.042a2.528 2.528 0 0 1-2.522 2.52H8.823a2.528 2.528 0 0 1-2.52-2.52v-5.042zM8.823 5.043a2.528 2.528 0 0 1-2.52-2.52 2.528 2.528 0 0 1 2.52-2.522 2.528 2.528 0 0 1 2.522 2.522v2.52h-2.522zm0 1.261a2.528 2.528 0 0 1 2.52 2.52v5.043a2.528 2.528 0 0 1-2.522 2.522H3.78a2.528 2.528 0 0 1-2.522-2.522V8.824a2.528 2.528 0 0 1 2.522-2.52h5.043zm10.135 3.86a2.528 2.528 0 0 1 2.52-2.522 2.528 2.528 0 0 1 2.522 2.522 2.528 2.528 0 0 1-2.522 2.52h-2.52v-2.52zm-1.262 0a2.528 2.528 0 0 1-2.52 2.52h-5.043a2.528 2.528 0 0 1-2.522-2.52v-5.043a2.528 2.528 0 0 1 2.522-2.52h5.043a2.528 2.528 0 0 1 2.52 2.52v5.043zm-3.86 10.134a2.528 2.528 0 0 1 2.52 2.52 2.528 2.528 0 0 1-2.52 2.522 2.528 2.528 0 0 1-2.522-2.522v-2.52h2.522zm0-1.262a2.528 2.528 0 0 1 2.52-2.52h5.043a2.528 2.528 0 0 1 2.522 2.522v5.043a2.528 2.528 0 0 1-2.522 2.52h-5.043a2.528 2.528 0 0 1-2.52-2.52v-5.043z"/>
+                </svg>
+              </div>
+            </div>
+            
+            <p class="text-[10px] text-center text-slate-500">
+              PR merged &rarr; status sync &rarr; Maya notified
+            </p>
+          </div>
+        </div>
+
+        <!-- Bento Card 4: Intelligent Priority Queue (Col Span 2) -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between overflow-hidden md:col-span-2 relative min-h-[350px]">
+          <div class="relative z-10 max-w-md mb-6">
+            <div class="flex items-center space-x-2 text-emerald-400 font-semibold text-xs tracking-wider uppercase mb-3">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+              </svg>
+              <span>Automated Dispatch</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-white mb-2.5">Intelligent Priority Queue</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Flowdesk analyzes sprint speeds and automatically stacks tasks in real-time, based on code dependencies and deadline risk.
+            </p>
+          </div>
+
+          <!-- Priority Queue Task Re-ordering Visualizer -->
+          <div class="w-full bg-slate-950/80 border border-white/5 rounded-2xl p-4 font-mono text-xs flex flex-col space-y-2.5 shadow-2xl relative select-none">
+            <!-- Row Headers -->
+            <div class="flex justify-between items-center text-[10px] text-slate-500 uppercase tracking-wider pb-1.5 border-b border-white/5">
+              <span>Task Detail</span>
+              <span>Priority Index</span>
+            </div>
+
+            <!-- Task List Wrapper -->
+            <div id="priority-list" class="flex flex-col space-y-2 relative transition-all duration-500">
+              
+              <!-- Task Card 1 -->
+              <div id="task-1" class="flex items-center justify-between p-3 rounded-xl bg-white/3 border border-white/5 transition-all duration-500">
+                <div class="flex items-center space-x-3">
+                  <span class="w-2.5 h-2.5 rounded bg-emerald-500 shadow-md shadow-emerald-500/25"></span>
+                  <div class="flex flex-col">
+                    <span class="text-slate-200 font-semibold font-sans text-xs">Auth logic optimization</span>
+                    <span class="text-[9px] text-slate-500">FLOW-218 &bull; Alex P.</span>
+                  </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                  <span class="text-[10px] font-bold text-emerald-400 bg-emerald-950/40 border border-emerald-900/60 px-2 py-0.5 rounded">9.4</span>
+                </div>
+              </div>
+
+              <!-- Task Card 2 -->
+              <div id="task-2" class="flex items-center justify-between p-3 rounded-xl bg-white/3 border border-white/5 transition-all duration-500">
+                <div class="flex items-center space-x-3">
+                  <span class="w-2.5 h-2.5 rounded bg-amber-500 shadow-md shadow-amber-500/25 animate-pulse"></span>
+                  <div class="flex flex-col">
+                    <span class="text-slate-200 font-semibold font-sans text-xs">Stripe webhook deprecation</span>
+                    <span class="text-[9px] text-slate-500">FLOW-195 &bull; Maya K.</span>
+                  </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                  <span class="text-[10px] font-bold text-amber-400 bg-amber-950/40 border border-amber-900/60 px-2 py-0.5 rounded">8.2</span>
+                </div>
+              </div>
+
+              <!-- Task Card 3 -->
+              <div id="task-3" class="flex items-center justify-between p-3 rounded-xl bg-white/3 border border-white/5 transition-all duration-500">
+                <div class="flex items-center space-x-3">
+                  <span class="w-2.5 h-2.5 rounded bg-blue-500 shadow-md shadow-blue-500/25"></span>
+                  <div class="flex flex-col">
+                    <span class="text-slate-200 font-semibold font-sans text-xs">Mobile layout UI audit</span>
+                    <span class="text-[9px] text-slate-500">FLOW-304 &bull; Ben L.</span>
+                  </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                  <span class="text-[10px] font-bold text-blue-400 bg-blue-950/40 border border-blue-900/60 px-2 py-0.5 rounded">4.8</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Background lighting highlight effects under bento grid -->
+    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-4/5 h-[300px] bg-gradient-to-t from-electric-blue-500/5 to-transparent blur-[120px] pointer-events-none" aria-hidden="true"></div>
+
+  </section>
+
+  <!-- Interactive JavaScript logic to handle the simulations in Bento grid -->
+  <script>
+    // 1. Search Query Typist Animation Simulation
+    const searchQuery = "Who has context on database migrations?";
+    const textElement = document.getElementById("search-input-text");
+    const outputElement = document.getElementById("search-output");
+    
+    let charIndex = 0;
+    
+    function startSearchSimulation() {
+      charIndex = 0;
+      textElement.textContent = "";
+      outputElement.style.opacity = "0";
+      
+      setTimeout(typeChar, 1000);
+    }
+    
+    function typeChar() {
+      if (charIndex < searchQuery.length) {
+        textElement.textContent += searchQuery.charAt(charIndex);
+        charIndex++;
+        setTimeout(typeChar, 60 + Math.random() * 40); // natural rhythm typing
+      } else {
+        // Show AI output after tiny delay
+        setTimeout(() => {
+          outputElement.style.opacity = "1";
+          // Trigger next loop in 8s
+          setTimeout(startSearchSimulation, 8000);
+        }, 650);
+      }
+    }
+
+    // 2. Queue Priority Reordering Simulation
+    const priorityList = document.getElementById("priority-list");
+    const card1 = document.getElementById("task-1");
+    const card2 = document.getElementById("task-2");
+    
+    let stateSwapped = false;
+    
+    function startPrioritySimulation() {
+      setInterval(() => {
+        // Only run animation if the user doesn't prefer reduced motion
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReducedMotion) return;
+
+        if (!stateSwapped) {
+          // Swap positions of card 1 and card 2
+          card1.style.transform = "translateY(52px)";
+          card2.style.transform = "translateY(-52px)";
+          
+          // Modify Priority values text dynamically
+          card1.querySelector(".bg-emerald-950\\/40").textContent = "8.1";
+          card2.querySelector(".bg-amber-950\\/40").textContent = "9.5";
+          
+          stateSwapped = true;
+        } else {
+          // Revert positions
+          card1.style.transform = "translateY(0px)";
+          card2.style.transform = "translateY(0px)";
+          
+          card1.querySelector(".bg-emerald-950\\/40").textContent = "9.4";
+          card2.querySelector(".bg-amber-950\\/40").textContent = "8.2";
+          
+          stateSwapped = false;
+        }
+      }, 4500);
+    }
+
+    // Initialize all simulator scripts
+    window.addEventListener("DOMContentLoaded", () => {
+      startSearchSimulation();
+      startPrioritySimulation();
+    });
+  </script>
+</body>
+</html>

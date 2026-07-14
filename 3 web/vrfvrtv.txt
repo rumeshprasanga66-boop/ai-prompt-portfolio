@@ -1,0 +1,273 @@
+Role
+You are a senior UI developer and design engineer with 12+ years of experience specializing in:
+
+Premium SaaS product design (Linear, Vercel, Raycast, Arc aesthetic)
+Modern web design systems with emphasis on dark mode interfaces
+Micro-interactions and motion design that enhance UX without distraction
+Glassmorphism, neumorphism, and contemporary UI patterns
+Conversion-optimized landing page architecture for B2B SaaS products
+Task
+Design and build a premium, conversion-focused hero section for an AI productivity SaaS landing page that:
+
+Immediately communicates product value to time-conscious professionals
+Establishes brand credibility through sophisticated visual design
+Creates emotional resonance with the target audience through modern aesthetics
+Drives primary conversion action (signup/demo request)
+Stands out from generic SaaS landing pages through unique visual treatments
+Context
+Product Information
+Name: Flowdesk
+Category: AI-powered task management and productivity platform
+Primary Value Proposition: Intelligent automation for remote team collaboration
+
+Target Audience Profile:
+
+Age Range: 25-45 years old
+Professional Level: Mid to senior-level knowledge workers, team leads, project managers
+Tech Proficiency: High (early adopters, comfortable with modern tools)
+Pain Points: Context switching, meeting overload, asynchronous collaboration challenges
+Psychographics: Value efficiency, appreciate good design, willing to pay for quality tools
+Design Direction & Aesthetic References
+Primary Inspiration: Linear's design language
+
+Clean, purposeful minimalism
+Sophisticated dark mode treatment
+Subtle gradients and lighting effects
+Premium feel without over-decoration
+Focus on typography and white space
+Color Palette:
+
+Primary Neutral: Slate gray spectrum (slate-900 to slate-50)
+Accent/Brand: Electric blue (custom or cyan/sky/blue-500 range)
+Background: Deep slate/near-black (slate-950, slate-900)
+Highlights: Bright electric blue for CTAs and accents
+Secondary Accents: Optional subtle purples or teals for gradients (if enhancing electric blue)
+Visual Mood: Premium, futuristic, intelligent, trustworthy, energetic yet calm
+
+Constraints
+Required Elements & Hierarchy:
+Primary Headline
+
+Bold, attention-commanding typography
+Should communicate core value in 5-8 words
+Visual emphasis through size, weight, and background effect
+Include the subtle animated gradient OR progressive blur background effect
+Subheading
+
+Two lines maximum
+Clarifies value proposition and target audience
+Softer visual weight than headline
+Complements but doesn't compete with headline
+Primary CTA Button
+
+Single, prominent call-to-action
+Action-oriented copy (e.g., "Start Free Trial", "Get Early Access")
+Electric blue accent color
+Must stand out as the primary conversion point
+Bento-Style Feature Highlight Grid
+
+Position: Below headline/CTA area
+Style: Asymmetric grid layout (Bento box pattern)
+Content: 3-5 key feature highlights or product benefits
+Visual treatment: Cards with varying sizes/emphasis
+Glassmorphism Treatment
+
+Apply to: All card elements in Bento grid
+Effect: Frosted glass appearance (backdrop-blur, semi-transparent backgrounds)
+Must maintain readability and WCAG AA contrast
+Animated Background Element
+
+Subtle gradient animation OR progressive blur behind headline
+Must be performant (CSS-only, no heavy JavaScript)
+Should enhance, not distract from content
+Must respect prefers-reduced-motion accessibility preference
+Prohibited Patterns:
+❌ Stock-looking symmetric 3-column feature grids
+❌ Generic hero layouts (centered text + image right)
+❌ Overused gradients (rainbow, neon pink/purple/blue)
+❌ Clipart-style illustrations
+❌ Rounded button styles that look "Web 2.0"
+❌ Distracting animations or particle effects
+Technical Requirements:
+✅ HTML5 semantic elements
+✅ Tailwind CSS v3.x utility classes exclusively
+✅ CSS-only animations (no JavaScript for motion)
+✅ Fully responsive (mobile-first approach)
+✅ No horizontal scroll on any viewport size
+✅ Proper prefers-reduced-motion media query implementation
+Accessibility & Performance Requirements
+Responsive Breakpoints:
+Viewport	Width	Layout Behavior
+Mobile	320px - 639px	Single column, stacked layout, reduced animation
+Tablet	640px - 1023px	Adjusted Bento grid (2 columns), scaled typography
+Desktop	1024px - 1279px	Full Bento layout, optimal spacing
+Large Desktop	1280px+	Max container width, generous white space
+Specific Requirements:
+
+No horizontal scroll at 320px viewport width
+Touch targets minimum 44x44px on mobile
+Typography scales proportionally across breakpoints
+Bento grid reflows gracefully (no broken layouts)
+Motion & Animation Standards:
+CSS
+
+/* Required pattern for all animations */
+@media (prefers-reduced-motion: reduce) {
+  /* Disable or significantly reduce all animations */
+  /* Maintain layout integrity without motion */
+}
+Animation Guidelines:
+
+Duration: 0.3s - 1.5s maximum for any transition
+Easing: Use natural curves (ease-in-out, cubic-bezier)
+Trigger: Automatic on page load or on-scroll (intersection observer pattern acceptable)
+Fallback: Static state must look intentional, not broken
+Performance: 60fps target, use transform and opacity only for animations
+Accessibility Checklist:
+ Color contrast ≥ 4.5:1 for body text on dark backgrounds
+ Color contrast ≥ 3:1 for large text (headline) and interactive elements
+ Glassmorphism cards maintain readability (test contrast through blur)
+ Focus states visible on CTA button (2px+ outline with sufficient contrast)
+ Semantic heading hierarchy (h1 for headline)
+ Alt text for any decorative images (or use aria-hidden="true")
+ prefers-reduced-motion honored for all animations
+Output Format
+Provide a single, complete HTML section with:
+
+1. Document Structure:
+HTML
+
+<!-- Flowdesk Hero Section: Premium Dark Mode Landing -->
+<section class="..." aria-label="Hero">
+  <!-- Background effects layer -->
+  
+  <!-- Content container -->
+  
+  <!-- Bento feature grid -->
+</section>
+2. Comment Annotations:
+Place explanatory comments above each major block:
+
+HTML
+
+<!-- Design Intent: Animated gradient provides depth and draws eye to headline -->
+<!-- Design Intent: Glassmorphic cards create premium feel and visual hierarchy -->
+3. Inline Tailwind Configuration (if needed):
+If using custom colors beyond default Tailwind palette, include a comment block showing the extended config:
+
+HTML
+
+<!-- 
+Tailwind Config Extension Required:
+colors: {
+  'electric-blue': '#0066FF',
+}
+-->
+4. CSS Animation Block:
+Include a <style> tag ONLY for:
+
+Keyframe animations for gradient/blur effects
+prefers-reduced-motion media query overrides
+Any complex animations not achievable with Tailwind utilities alone
+Keep this minimal - prefer Tailwind's animation utilities when possible.
+
+5. Content Placeholders:
+Use realistic, context-appropriate placeholder content:
+
+Headline: Product-focused, benefit-driven (not "Lorem Ipsum")
+Subheading: Specific to AI task management value prop
+Features: Actual feature names (e.g., "AI Meeting Summaries", "Smart Task Prioritization")
+CTA: Action-oriented button text
+Performance Standards
+Visual Quality Checklist:
+ Design feels unique and premium (not template-derived)
+ Dark mode implementation is sophisticated (not just inverted colors)
+ Electric blue accent creates strong visual hierarchy
+ Glassmorphism enhances rather than obscures content
+ Typography hierarchy is immediately clear
+ Bento grid layout is asymmetric and visually interesting
+ White space is generous and purposeful
+ Overall aesthetic matches Linear's quality level
+Technical Quality Checklist:
+ Valid HTML5 (passes W3C validator)
+ No horizontal scroll at 320px width
+ Animations run at 60fps (smooth, no jank)
+ prefers-reduced-motion properly implemented
+ All images have appropriate alt text or aria-hidden
+ CTA button has clear focus state
+ Section is fully keyboard navigable
+ No console errors or warnings
+ Tailwind classes follow logical grouping (layout → spacing → colors → effects)
+Code Quality:
+ Clean, readable class organization
+ Commented design intent for non-obvious choices
+ Minimal custom CSS (use Tailwind utilities first)
+ Semantic HTML element choices
+ Consistent spacing scale
+ Maximum 20-25 classes per element (maintain readability)
+Expected Deliverable Structure
+HTML
+
+<!-- 
+Flowdesk Hero Section
+Design System: Dark mode, Linear-inspired, Electric Blue accent
+Features: Animated gradient headline, Glassmorphic Bento grid
+-->
+
+<style>
+  /* Keyframe animations */
+  /* prefers-reduced-motion overrides */
+</style>
+
+<section class="relative min-h-screen bg-slate-950 overflow-hidden" aria-label="Hero">
+  
+  <!-- Design Intent: Subtle animated gradient backdrop creates depth -->
+  <div class="absolute...">
+    <!-- Gradient animation element -->
+  </div>
+  
+  <!-- Design Intent: Main content container with proper max-width and centering -->
+  <div class="relative container mx-auto px-4...">
+    
+    <!-- Headline with background effect -->
+    <h1 class="...">
+      Flowdesk Product Headline
+    </h1>
+    
+    <!-- Subheading -->
+    <p class="...">
+      Two-line value proposition...
+    </p>
+    
+    <!-- CTA Button -->
+    <button class="...">
+      Primary Action
+    </button>
+    
+    <!-- Design Intent: Asymmetric Bento grid showcases features with varied visual weight -->
+    <div class="grid...">
+      
+      <!-- Glassmorphic feature cards -->
+      <div class="backdrop-blur-lg bg-white/5...">
+        Feature 1
+      </div>
+      
+      <!-- Additional cards with varied sizes -->
+      
+    </div>
+    
+  </div>
+  
+</section>
+Additional Instructions:
+
+Provide only the HTML/CSS code with design intent comments
+Optimize for visual impact while maintaining accessibility
+Ensure the design feels distinctly "Flowdesk" while following Linear's aesthetic principles
+Wait for any specific feature content, CTA copy, or design adjustments before generating
+Optional Add-ons (mention if desired):
+
+Screenshot/product mockup placeholder in hero area
+Social proof elements (user count, company logos)
+Secondary CTA option
+Scroll indicator/animation
