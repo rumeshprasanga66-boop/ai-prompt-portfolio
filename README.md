@@ -1,16 +1,21 @@
-# AI Prompt Portfolio (mypriof)
+# AI Prompt Portfolio
 
-A small static portfolio about AI prompt engineering. The site lives in `mypriof/` and uses plain HTML, CSS and JavaScript.
+A small static portfolio website about **AI prompt engineering**, built with plain HTML, CSS and JavaScript. The site source is in `mypriof/`.
 
-## Files
+## What's inside
+
 - `mypriof/index.html` â€” page markup
 - `mypriof/style.css` â€” styling
 - `mypriof/script.js` â€” interactions
-- `mypriof/ai-prompt-portfolio.txt` â€” prompt notes
+- `mypriof/ai-prompt-portfolio.txt` â€” prompt notes and examples
 
 ## Run locally
-Open `mypriof/index.html` in a browser.
 
+Open `mypriof/index.html` in a browser. No build step or dependencies required.
+
+## Topics
+
+`prompt-engineering` Â· `ai` Â· `html` Â· `css` Â· `javascript` Â· `portfolio`
 ---
 
 **Rumesh** â€” Full-Stack & AI Engineer, Timisoara, Romania.
